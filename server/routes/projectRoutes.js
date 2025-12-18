@@ -11,9 +11,14 @@ router.get("/", async (req, res) => {
 
 // POST a project
 router.post("/", async (req, res) => {
-  const project = new Project(req.body);
-  await project.save();
-  res.json({ message: "Project added" });
+  try {
+    const project = new Project(req.body);
+    await project.save();
+    res.json({ message: "Project added" });
+  } catch (error) {
+    console.error("Error saving project:", error);
+    res.status(500).json({ error: "Failed to save project", details: error.message });
+  }
 });
 
 module.exports = router;

@@ -2,11 +2,24 @@ import mongoose from 'mongoose';
 
 const projectSchema = new mongoose.Schema(
   {
-    title: String,
-    tech: String,
-    description: String,
+    title: {
+      type: String,
+      required: true, // 👈 Added Validation
+      trim: true,
+      minlength: 2,
+    },
+    tech: {
+      type: String,
+      required: true, // 👈 Added Validation
+      trim: true,
+    },
+    description: {
+      type: String,
+      required: true, // 👈 Added Validation
+      trim: true,
+    },
   },
   { timestamps: true }
 );
 
-export default mongoose.model('portfolio', projectSchema);
+export default mongoose.model('Project', projectSchema);

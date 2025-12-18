@@ -1,6 +1,11 @@
 import React, { useState } from 'react';
+import { useTheme } from '../context/ThemeContext';
+import ScrollReveal from '../components/ScrollReveal';
 
 const Portfolio = () => {
+  const { theme } = useTheme();
+  const isDark = theme === "dark";
+
   const [form, setForm] = useState({
     title: '',
     tech: '',
@@ -43,22 +48,20 @@ const Portfolio = () => {
   };
 
   return (
-    <div
-      className="min-vh-100 d-flex align-items-center"
-      style={{
-        background: 'linear-gradient(120deg, #e0eafc, #cfdef3)',
-      }}
-    >
-      <div className="container">
+    <div className="container py-5">
+      <ScrollReveal>
         <div className="row justify-content-center">
           <div className="col-md-8 col-lg-6">
-            <div className="card shadow-lg border-0 rounded-4">
+            <div
+              className={`card shadow-lg border-0 rounded-4 ${isDark ? "bg-dark text-light border-secondary" : "bg-white text-dark"
+                }`}
+            >
               <div className="card-body p-4 p-md-5">
 
                 <h2 className="text-center fw-bold mb-2">
                   Portfolio Projects
                 </h2>
-                <p className="text-center text-muted mb-4">
+                <p className={`text-center mb-4 ${isDark ? "text-secondary" : "text-muted"}`}>
                   Add your project details
                 </p>
 
@@ -66,32 +69,32 @@ const Portfolio = () => {
                   <div className="form-floating mb-3">
                     <input
                       type="text"
-                      className="form-control"
+                      className={`form-control ${isDark ? "bg-dark text-light border-secondary" : ""}`}
                       name="title"
                       placeholder="Title"
                       value={form.title}
                       onChange={handleChange}
                       required
                     />
-                    <label>Project Title</label>
+                    <label className={isDark ? "text-secondary" : ""}>Project Title</label>
                   </div>
 
                   <div className="form-floating mb-3">
                     <input
                       type="text"
-                      className="form-control"
+                      className={`form-control ${isDark ? "bg-dark text-light border-secondary" : ""}`}
                       name="tech"
                       placeholder="Tech"
                       value={form.tech}
                       onChange={handleChange}
                       required
                     />
-                    <label>Technologies Used</label>
+                    <label className={isDark ? "text-secondary" : ""}>Technologies Used</label>
                   </div>
 
                   <div className="form-floating mb-4">
                     <textarea
-                      className="form-control"
+                      className={`form-control ${isDark ? "bg-dark text-light border-secondary" : ""}`}
                       name="description"
                       placeholder="Description"
                       style={{ height: '120px' }}
@@ -99,7 +102,7 @@ const Portfolio = () => {
                       onChange={handleChange}
                       required
                     />
-                    <label>Project Description</label>
+                    <label className={isDark ? "text-secondary" : ""}>Project Description</label>
                   </div>
 
                   <div className="d-grid">
@@ -122,9 +125,10 @@ const Portfolio = () => {
             </div>
           </div>
         </div>
-      </div>
+      </ScrollReveal>
     </div>
   );
 };
 
 export default Portfolio;
+

@@ -4,8 +4,13 @@ import App from "./App";
 import "bootstrap/dist/css/bootstrap.min.css";
 /*import "./styles/main.scss"; // optional*/
 
+import { ThemeProvider } from "./context/ThemeContext";
+
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
-    <App />
+    <ThemeProvider>
+      <App />
+    </ThemeProvider>
   </React.StrictMode>
 );
+

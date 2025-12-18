@@ -1,14 +1,20 @@
-import React from 'react';
-import { NavLink, Link } from 'react-router-dom';
+/* src/components/Navbar.jsx */
+import { NavLink, Link } from "react-router-dom";
+import { useTheme } from "../context/ThemeContext";
 
 const Navbar = () => {
+  const { theme, toggleTheme } = useTheme();
+  const isDark = theme === "dark";
+
   return (
-    <nav className="navbar navbar-expand-lg navbar-dark bg-dark fixed-top shadow-sm">
+    <nav
+      className={`navbar navbar-expand-lg fixed-top shadow-sm ${isDark ? "navbar-dark bg-dark" : "navbar-light bg-light"
+        }`}
+    >
       <div className="container">
 
-        {/* HAMBURGER (LEFT) */}
         <button
-          className="navbar-toggler me-3"
+          className="navbar-toggler"
           type="button"
           data-bs-toggle="collapse"
           data-bs-target="#navbarNav"
@@ -19,71 +25,51 @@ const Navbar = () => {
           <span className="navbar-toggler-icon"></span>
         </button>
 
-        {/* BRAND */}
         <Link className="navbar-brand fw-bold text-primary" to="/">
           MyPortfolio
         </Link>
 
-        {/* LINKS */}
         <div className="collapse navbar-collapse" id="navbarNav">
-          <ul className="navbar-nav ms-auto mb-2 mb-lg-0 gap-lg-2">
+          <ul className="navbar-nav ms-auto align-items-lg-center gap-lg-2">
 
-            <li className="nav-item">
-              <NavLink
-                to="/"
-                end
-                className={({ isActive }) =>
-                  `nav-link px-3 rounded-pill ${
-                    isActive ? 'active bg-primary text-dark' : ''
-                  }`
-                }
-              >
-                Home
-              </NavLink>
-            </li>
+            {[
+              { name: "Home", path: "#home" },
+              { name: "Portfolio", path: "#portfolio" },
+              { name: "Skills", path: "#skills" },
+              { name: "Contact", path: "#contact" },
+            ].map((item) => (
+              <li className="nav-item" key={item.name}>
+                <a
+                  href={item.path}
+                  className={`nav-link px-3 rounded-pill ${isDark
+                      ? "text-light"
+                      : "text-dark"
+                    }`
+                  }
+                >
+                  {item.name}
+                </a>
+              </li>
+            ))}
 
-            <li className="nav-item">
-              <NavLink
-                to="/portfolio"
-                className={({ isActive }) =>
-                  `nav-link px-3 rounded-pill ${
-                    isActive ? 'active bg-primary text-dark' : ''
-                  }`
-                }
+            {/* 🌙 Theme toggle */}
+            <li className="nav-item ms-lg-3">
+              <button
+                onClick={toggleTheme}
+                className={`btn rounded-circle ${isDark ? "btn-outline-light" : "btn-outline-dark"
+                  }`}
+                style={{ width: 40, height: 40 }}
+                aria-label="Toggle theme"
               >
-                Portfolio
-              </NavLink>
-            </li>
-
-            <li className="nav-item">
-              <NavLink
-                to="/skills"
-                className={({ isActive }) =>
-                  `nav-link px-3 rounded-pill ${
-                    isActive ? 'active bg-primary text-dark' : ''
-                  }`
-                }
-              >
-                Skills
-              </NavLink>
-            </li>
-
-            <li className="nav-item">
-              <NavLink
-                to="/contact"
-                className={({ isActive }) =>
-                  `nav-link px-3 rounded-pill ${
-                    isActive ? 'active bg-primary text-dark' : ''
-                  }`
-                }
-              >
-                Contact
-              </NavLink>
+                {/* HERE IS THE ICON LOGIC */}
+                <i
+                  className={`bi ${isDark ? "bi-sun-fill" : "bi-moon-fill"}`}
+                />
+              </button>
             </li>
 
           </ul>
         </div>
-
       </div>
     </nav>
   );

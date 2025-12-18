@@ -1,7 +1,12 @@
 import React, { useState } from 'react';
 import { sendContact } from '../utils/api';
+import { useTheme } from '../context/ThemeContext';
+import ScrollReveal from '../components/ScrollReveal';
 
 const Contact = () => {
+  const { theme } = useTheme();
+  const isDark = theme === "dark";
+
   const [form, setForm] = useState({
     name: '',
     email: '',
@@ -32,21 +37,19 @@ const Contact = () => {
   };
 
   return (
-    <div
-      className="min-vh-100 d-flex align-items-center"
-      style={{
-        background: 'linear-gradient(120deg, #e0eafc, #6b7480ff)',
-      }}
-    >
-      <div className="container">
+    <div className="container py-5">
+      <ScrollReveal>
         <div className="row justify-content-center">
           <div className="col-md-7 col-lg-5">
-            <div className="card border-0 shadow rounded-4">
+            <div
+              className={`card border-0 shadow rounded-4 ${isDark ? "bg-dark text-light border-secondary" : "bg-white text-dark"
+                }`}
+            >
               <div className="card-body p-4 p-md-5">
                 <h3 className="text-center fw-bold mb-1">
                   Get in Touch
                 </h3>
-                <p className="text-center text-muted mb-4">
+                <p className={`text-center mb-4 ${isDark ? "text-secondary" : "text-muted"}`}>
                   I’d love to hear from you
                 </p>
 
@@ -55,7 +58,7 @@ const Contact = () => {
                   <div className="form-floating mb-3">
                     <input
                       type="text"
-                      className="form-control"
+                      className={`form-control ${isDark ? "bg-dark text-light border-secondary" : ""}`}
                       id="name"
                       name="name"
                       placeholder="Name"
@@ -63,14 +66,14 @@ const Contact = () => {
                       onChange={handleChange}
                       required
                     />
-                    <label htmlFor="name">Full Name</label>
+                    <label className={isDark ? "text-secondary" : ""} htmlFor="name">Full Name</label>
                   </div>
 
                   {/* Email */}
                   <div className="form-floating mb-3">
                     <input
                       type="email"
-                      className="form-control"
+                      className={`form-control ${isDark ? "bg-dark text-light border-secondary" : ""}`}
                       id="email"
                       name="email"
                       placeholder="Email"
@@ -78,13 +81,13 @@ const Contact = () => {
                       onChange={handleChange}
                       required
                     />
-                    <label htmlFor="email">Email Address</label>
+                    <label className={isDark ? "text-secondary" : ""} htmlFor="email">Email Address</label>
                   </div>
 
                   {/* Message */}
                   <div className="form-floating mb-4">
                     <textarea
-                      className="form-control"
+                      className={`form-control ${isDark ? "bg-dark text-light border-secondary" : ""}`}
                       id="message"
                       name="message"
                       placeholder="Message"
@@ -93,7 +96,7 @@ const Contact = () => {
                       onChange={handleChange}
                       required
                     />
-                    <label htmlFor="message">Your Message</label>
+                    <label className={isDark ? "text-secondary" : ""} htmlFor="message">Your Message</label>
                   </div>
 
                   {/* Button */}
@@ -118,7 +121,7 @@ const Contact = () => {
             </div>
           </div>
         </div>
-      </div>
+      </ScrollReveal>
     </div>
   );
 };
